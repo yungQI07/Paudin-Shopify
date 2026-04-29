@@ -1,0 +1,242 @@
+{{ 'main-collection-custom.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'main-collection-custom.js' | asset_url }}" defer="defer"></script>
+
+<section class="pk-collection" data-pk-collection>
+  <div class="pk-collection__container">
+    <header class="pk-collection__header">
+      <h1 class="pk-collection__title">{{ collection.title }}</h1>
+      {% if collection.description != blank %}
+        <p class="pk-collection__subtitle">{{ collection.description | strip_html }}</p>
+      {% endif %}
+    </header>
+
+    {% assign collections_menu = linklists[section.settings.collections_menu] %}
+    {% if collections_menu != blank and collections_menu.links.size > 0 %}
+      <nav class="pk-collection__tabs" aria-label="Collections">
+        {% for link in collections_menu.links %}
+          <a
+            href="{{ link.url }}"
+            class="pk-collection__tab{% if link.current %} is-active{% endif %}"
+          >
+            {{ link.title }}
+          </a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+
+    {% assign current_sort = collection.sort_by | default: collection.default_sort_by %}
+    <div class="pk-collection__toolbar">
+      <p class="pk-collection__count">{{ collection.products_count }} products</p>
+      <form method="get" action="{{ collection.url }}" class="pk-collection__sort-form">
+        {% for filter in collection.filters %}
+          {% if filter.type == 'list' %}
+            {% for value in filter.active_values %}
+              <input type="hidden" name="{{ value.param_name }}" value="{{ value.value }}">
+            {% endfor %}
+          {% elsif filter.type == 'price_range' %}
+            {% if filter.min_value.value %}
+              <input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}">
+            {% endif %}
+            {% if filter.max_value.value %}
+              <input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}">
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+        <label for="sort-by" class="pk-collection__sort-label">Sort by</label>
+        <select id="sort-by" name="sort_by" class="pk-collection__sort-select" onchange="this.form.submit()">
+          {% for option in collection.sort_options %}
+            <option value="{{ option.value }}" {% if option.value == current_sort %}selected{% endif %}>
+              {{ option.name }}
+            </option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+
+    {% if section.settings.enable_filters and collection.filters.size > 0 %}
+      <button
+        type="button"
+        class="pk-collection__mobile-filter-btn"
+        data-filter-open
+        aria-expanded="false"
+        aria-controls="pk-collection-filters"
+      >
+        Filter products
+      </button>
+
+      <div class="pk-collection__filters-backdrop" data-filter-backdrop hidden></div>
+      <form method="get" action="{{ collection.url }}" class="pk-collection__filters" id="pk-collection-filters" data-filters-panel>
+        <div class="pk-collection__filters-head">
+          <h3 class="pk-collection__filters-heading">Filters</h3>
+          <button type="button" class="pk-collection__filters-close" data-filter-close aria-label="Close filters">✕</button>
+        </div>
+        <input type="hidden" name="sort_by" value="{{ current_sort }}">
+
+        <div class="pk-collection__filters-grid">
+          {% for filter in collection.filters %}
+            <fieldset class="pk-collection__filter-group">
+              <legend class="pk-collection__filter-title">{{ filter.label }}</legend>
+
+              {% case filter.type %}
+                {% when 'list' %}
+                  <div class="pk-collection__filter-list">
+                    {% for value in filter.values %}
+                      <label class="pk-collection__filter-option">
+                        <input
+                          type="checkbox"
+                          name="{{ value.param_name }}"
+                          value="{{ value.value }}"
+                          {% if value.active %}checked{% endif %}
+                          {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                        >
+                        <span>{{ value.label }} ({{ value.count }})</span>
+                      </label>
+                    {% endfor %}
+                  </div>
+                {% when 'price_range' %}
+                  <div class="pk-collection__price-range">
+                    <label>
+                      <span>Min</span>
+                      <input
+                        name="{{ filter.min_value.param_name }}"
+                        type="number"
+                        min="0"
+                        placeholder="0"
+                        {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                      >
+                    </label>
+                    <label>
+                      <span>Max</span>
+                      <input
+                        name="{{ filter.max_value.param_name }}"
+                        type="number"
+                        min="0"
+                        placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                        {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                      >
+                    </label>
+                  </div>
+              {% endcase %}
+            </fieldset>
+          {% endfor %}
+        </div>
+
+        <div class="pk-collection__filter-actions">
+          <button type="submit" class="pk-collection__apply-btn">Apply filters</button>
+          <a href="{{ collection.url }}" class="pk-collection__clear-btn pk-collection__clear-btn--mobile">Clear all</a>
+        </div>
+      </form>
+    {% endif %}
+
+    {% paginate collection.products by section.settings.products_per_page %}
+      {% assign has_active_filters = false %}
+      {% for filter in collection.filters %}
+        {% if filter.active_values.size > 0 %}
+          {% assign has_active_filters = true %}
+          {% break %}
+        {% endif %}
+        {% if filter.type == 'price_range' %}
+          {% if filter.min_value.value or filter.max_value.value %}
+            {% assign has_active_filters = true %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+
+      {% if has_active_filters %}
+        <div class="pk-collection__active-filters" aria-label="Active filters">
+          <p class="pk-collection__active-title">Active filters:</p>
+          <div class="pk-collection__chips">
+            {% for filter in collection.filters %}
+              {% if filter.type == 'list' %}
+                {% for value in filter.active_values %}
+                  <a href="{{ value.url_to_remove }}" class="pk-collection__chip">
+                    {{ value.label }} <span aria-hidden="true">✕</span>
+                  </a>
+                {% endfor %}
+              {% elsif filter.type == 'price_range' %}
+                {% if filter.min_value.value or filter.max_value.value %}
+                  <a href="{{ filter.url_to_remove }}" class="pk-collection__chip">
+                    Price:
+                    {% if filter.min_value.value %} {{ filter.min_value.value | money }}{% else %} {{ 0 | money }}{% endif %}
+                    -
+                    {% if filter.max_value.value %} {{ filter.max_value.value | money }}{% else %} {{ filter.range_max | money }}{% endif %}
+                    <span aria-hidden="true">✕</span>
+                  </a>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            <a href="{{ collection.url }}" class="pk-collection__chip pk-collection__chip--clear">Clear all</a>
+          </div>
+        </div>
+      {% endif %}
+
+      {% if collection.products_count > 0 %}
+        <div class="pk-collection__grid">
+          {% for product in collection.products %}
+            {% render 'product-card', product: product %}
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <nav class="pk-collection__pagination" role="navigation" aria-label="Pagination">
+            {% if paginate.previous %}
+              <a href="{{ paginate.previous.url }}" class="pk-collection__page-link">Previous</a>
+            {% else %}
+              <span class="pk-collection__page-link is-disabled">Previous</span>
+            {% endif %}
+
+            {% for part in paginate.parts %}
+              {% if part.is_link %}
+                <a href="{{ part.url }}" class="pk-collection__page-link">{{ part.title }}</a>
+              {% else %}
+                {% if part.title == paginate.current_page %}
+                  <span class="pk-collection__page-link is-current">{{ part.title }}</span>
+                {% else %}
+                  <span class="pk-collection__page-link">{{ part.title }}</span>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+
+            {% if paginate.next %}
+              <a href="{{ paginate.next.url }}" class="pk-collection__page-link">Next</a>
+            {% else %}
+              <span class="pk-collection__page-link is-disabled">Next</span>
+            {% endif %}
+          </nav>
+        {% endif %}
+      {% else %}
+        <div class="pk-collection__empty">
+          No products found in this collection.
+        </div>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main collection custom",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "collections_menu",
+      "label": "Collections menu"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 6,
+      "max": 36,
+      "step": 3,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filters",
+      "label": "Enable storefront filters",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

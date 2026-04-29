@@ -1,0 +1,361 @@
+.pk-collection {
+  background: #f9fafb;
+  padding: 96px 0 80px;
+}
+
+.pk-collection__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.pk-collection__header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.pk-collection__title {
+  margin: 0 0 8px;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.1;
+  color: #111827;
+}
+
+.pk-collection__subtitle {
+  margin: 0;
+  color: #4b5563;
+}
+
+.pk-collection__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.pk-collection__tab {
+  text-decoration: none;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+
+.pk-collection__tab.is-active {
+  border-color: #f97316;
+  background: #f97316;
+  color: #fff;
+}
+
+.pk-collection__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.pk-collection__filters {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.pk-collection__filters-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.pk-collection__filters-heading {
+  margin: 0;
+  font-size: 18px;
+  color: #111827;
+}
+
+.pk-collection__filters-close {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.pk-collection__mobile-filter-btn {
+  display: none;
+  margin-bottom: 12px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #111827;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+.pk-collection__filters-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.5);
+  z-index: 40;
+}
+
+.pk-collection__filters-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.pk-collection__filter-group {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 0;
+}
+
+.pk-collection__filter-title {
+  font-weight: 700;
+  color: #111827;
+  padding: 0 4px;
+}
+
+.pk-collection__filter-list {
+  margin-top: 8px;
+  display: grid;
+  gap: 8px;
+}
+
+.pk-collection__filter-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #374151;
+  font-size: 14px;
+}
+
+.pk-collection__price-range {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pk-collection__price-range label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.pk-collection__price-range input {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.pk-collection__filter-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pk-collection__apply-btn,
+.pk-collection__clear-btn {
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 600;
+}
+
+.pk-collection__apply-btn {
+  border: 0;
+  background: #111827;
+  color: #fff;
+  cursor: pointer;
+}
+
+.pk-collection__clear-btn {
+  border: 1px solid #d1d5db;
+  color: #111827;
+  background: #fff;
+}
+
+.pk-collection__clear-btn--mobile {
+  display: none;
+}
+
+.pk-collection__count {
+  margin: 0;
+  color: #4b5563;
+}
+
+.pk-collection__sort-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pk-collection__sort-label {
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.pk-collection__sort-select {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fff;
+}
+
+.pk-collection__grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.pk-collection__active-filters {
+  margin-bottom: 18px;
+}
+
+.pk-collection__active-title {
+  margin: 0 0 8px;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pk-collection__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pk-collection__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  border: 1px solid #f97316;
+  color: #9a3412;
+  background: #fff7ed;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.pk-collection__chip--clear {
+  border-color: #d1d5db;
+  color: #111827;
+  background: #fff;
+}
+
+.pk-collection__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.pk-collection__page-link {
+  text-decoration: none;
+  border: 1px solid #d1d5db;
+  color: #111827;
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-width: 42px;
+  text-align: center;
+  background: #fff;
+}
+
+.pk-collection__page-link.is-current {
+  background: #f97316;
+  border-color: #f97316;
+  color: #fff;
+}
+
+.pk-collection__page-link.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.pk-collection__empty {
+  background: #fff;
+  border: 1px dashed #d1d5db;
+  border-radius: 10px;
+  padding: 26px;
+  text-align: center;
+  color: #6b7280;
+}
+
+@media (max-width: 767px) {
+  .pk-collection__toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pk-collection__mobile-filter-btn {
+    display: inline-block;
+  }
+
+  .pk-collection__filters {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: min(90vw, 380px);
+    height: 100vh;
+    margin: 0;
+    z-index: 50;
+    border-radius: 0;
+    overflow: auto;
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+  }
+
+  .pk-collection__filters-close {
+    display: inline-block;
+  }
+
+  .pk-collection__clear-btn--mobile {
+    display: inline-flex;
+  }
+
+  .pk-collection__chip--clear {
+    display: none;
+  }
+
+  .pk-collection.is-filters-open .pk-collection__filters {
+    transform: translateX(0);
+  }
+
+  .pk-collection:not(.is-filters-open) .pk-collection__filters-backdrop {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .pk-collection__filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pk-collection__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .pk-collection__filters-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pk-collection__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

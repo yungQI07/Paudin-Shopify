@@ -1,0 +1,88 @@
+{{ 'hero-slider.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'hero-slider.js' | asset_url }}" defer="defer"></script>
+
+<section id="home" class="pk-hero" data-pk-hero data-autoplay="{{ section.settings.autoplay }}" data-interval="{{ section.settings.interval | times: 1000 }}">
+  <div class="pk-hero__inner">
+    <div class="pk-hero__slides">
+      {% for block in section.blocks %}
+        {% assign image = block.settings.image %}
+        <div class="pk-hero__slide{% if forloop.first %} is-active{% endif %}" data-slide {{ block.shopify_attributes }}>
+          {% if image != blank %}
+            {{ image | image_url: width: 2400 | image_tag: loading: 'lazy', class: 'pk-hero__image', alt: image.alt | escape }}
+          {% else %}
+            <div class="pk-hero__placeholder">Add a slide image</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.blocks.size > 1 %}
+      <button type="button" class="pk-hero__arrow pk-hero__arrow--prev" data-prev aria-label="Previous slide">
+        &#10094;
+      </button>
+      <button type="button" class="pk-hero__arrow pk-hero__arrow--next" data-next aria-label="Next slide">
+        &#10095;
+      </button>
+
+      <div class="pk-hero__dots" role="tablist" aria-label="Hero slide selector">
+        {% for block in section.blocks %}
+          <button
+            type="button"
+            class="pk-hero__dot{% if forloop.first %} is-active{% endif %}"
+            data-dot
+            data-index="{{ forloop.index0 }}"
+            aria-label="Go to slide {{ forloop.index }}"
+            aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+          ></button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero slider",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "Autoplay interval (seconds)",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Slide image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Hero slider",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide" },
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

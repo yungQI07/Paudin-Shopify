@@ -1,0 +1,109 @@
+{{ 'nav-header.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nav-header.js' | asset_url }}" defer="defer"></script>
+
+<header class="pk-nav" data-pk-nav>
+  <div class="pk-nav__container">
+    <div class="pk-nav__bar">
+      <div class="pk-nav__left">
+        <a href="{{ routes.root_url }}" class="pk-nav__logo-link" aria-label="{{ shop.name }}">
+          {% if section.settings.logo != blank %}
+            {{ section.settings.logo | image_url: width: 320 | image_tag: loading: 'eager', class: 'pk-nav__logo', alt: shop.name }}
+          {% else %}
+            <span class="pk-nav__logo-text">{{ shop.name }}</span>
+          {% endif %}
+        </a>
+
+        {% if section.settings.region_flag != blank %}
+          <a
+            href="{{ section.settings.region_switch_url }}"
+            class="pk-nav__region"
+            title="{{ section.settings.region_switch_title | escape }}"
+            aria-label="{{ section.settings.region_switch_title | escape }}"
+          >
+            {{ section.settings.region_flag | image_url: width: 80 | image_tag: loading: 'lazy', class: 'pk-nav__region-image', alt: section.settings.region_label }}
+          </a>
+        {% endif %}
+      </div>
+
+      <nav class="pk-nav__desktop" aria-label="Main menu">
+        {% assign main_menu = linklists[section.settings.menu] %}
+        {% if main_menu != blank and main_menu.links.size > 0 %}
+          {% for link in main_menu.links %}
+            <a href="{{ link.url }}" class="pk-nav__link">{{ link.title }}</a>
+          {% endfor %}
+        {% endif %}
+      </nav>
+
+      <div class="pk-nav__actions">
+        <a href="{{ routes.account_url }}" class="pk-nav__icon-link" title="Login / Sign Up" aria-label="Login / Sign Up">
+          <span class="pk-nav__icon">👤</span>
+        </a>
+        <a href="{{ routes.cart_url }}" class="pk-nav__icon-link pk-nav__cart-link" aria-label="Shopping cart">
+          <span class="pk-nav__icon">🛒</span>
+          {% if cart.item_count > 0 %}
+            <span class="pk-nav__badge">{{ cart.item_count }}</span>
+          {% endif %}
+        </a>
+        <button type="button" class="pk-nav__menu-btn" data-nav-toggle aria-expanded="false" aria-controls="pk-mobile-menu">
+          <span class="pk-nav__menu-open">☰</span>
+          <span class="pk-nav__menu-close">✕</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="pk-mobile-menu" class="pk-nav__mobile" data-mobile-menu hidden>
+      <nav class="pk-nav__mobile-links" aria-label="Mobile menu">
+        {% if main_menu != blank and main_menu.links.size > 0 %}
+          {% for link in main_menu.links %}
+            <a href="{{ link.url }}" class="pk-nav__mobile-link">{{ link.title }}</a>
+          {% endfor %}
+        {% endif %}
+      </nav>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Navigation header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu"
+    },
+    {
+      "type": "image_picker",
+      "id": "region_flag",
+      "label": "Region flag image"
+    },
+    {
+      "type": "text",
+      "id": "region_label",
+      "label": "Region label",
+      "default": "Malaysia"
+    },
+    {
+      "type": "url",
+      "id": "region_switch_url",
+      "label": "Region switch URL"
+    },
+    {
+      "type": "text",
+      "id": "region_switch_title",
+      "label": "Region switch title",
+      "default": "Switch region store"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Navigation header"
+    }
+  ]
+}
+{% endschema %}

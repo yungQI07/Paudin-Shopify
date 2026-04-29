@@ -1,0 +1,56 @@
+{%- liquid
+  assign card_product = product
+  assign card_image = card_product.featured_image
+  assign card_variant = card_product.selected_or_first_available_variant
+-%}
+
+<article class="pk-product-card">
+  <a href="{{ card_product.url }}" class="pk-product-card__image-link">
+    <div class="pk-product-card__image-wrap">
+      {% if card_image != blank %}
+        {{ card_image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'pk-product-card__image', alt: card_product.title }}
+      {% else %}
+        <div class="pk-product-card__placeholder">No image</div>
+      {% endif %}
+    </div>
+  </a>
+
+  <div class="pk-product-card__body">
+    {% if card_product.type != blank %}
+      <p class="pk-product-card__type">{{ card_product.type }}</p>
+    {% endif %}
+
+    <a href="{{ card_product.url }}" class="pk-product-card__title-link">
+      <h3 class="pk-product-card__title">{{ card_product.title }}</h3>
+    </a>
+
+    {% if card_product.description != blank %}
+      <p class="pk-product-card__description">
+        {{ card_product.description | strip_html | truncate: 110 }}
+      </p>
+    {% endif %}
+
+    <div class="pk-product-card__row">
+      <div class="pk-product-card__rating" aria-label="5 star rating">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+
+      {% form 'product', card_product, class: 'pk-product-card__form' %}
+        <input type="hidden" name="id" value="{{ card_variant.id }}">
+        <button
+          type="submit"
+          name="add"
+          class="pk-product-card__quick-add"
+          {% unless card_product.available %}disabled{% endunless %}
+        >
+          {% if card_product.available %}Quick Add{% else %}Out of Stock{% endif %}
+        </button>
+      {% endform %}
+    </div>
+
+    <div class="pk-product-card__footer">
+      <p class="pk-product-card__price">{{ card_product.price | money }}</p>
+      <a href="{{ card_product.url }}" class="pk-product-card__view-btn">View Product</a>
+    </div>
+  </div>
+</article>
